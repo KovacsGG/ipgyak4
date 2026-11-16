@@ -28,7 +28,8 @@ int main(int argc, char **argv) {
         fprintf(stderr, "No input\n");
         return 1;
     }
-    FILE * in = fopen(argv[1], "r"); 
+    FILE * in = fopen(argv[1], "r");
+    // sikerült megnyitni?
     
     Vec words = vec_new();
     
@@ -45,6 +46,7 @@ int main(int argc, char **argv) {
 
     // definiálunk egy megfelelő méretű int tömböt
     int *counts = calloc(words.size, sizeof(int));
+    // sikerült a foglalás?
 
     // visszamegyünk a fájl elejére
     //fseek(in, 0, SEEK_SET);
@@ -58,6 +60,7 @@ int main(int argc, char **argv) {
             counts[i] += 1;
         }
     }
+    fclose(in);
 
     // rendezés
 
